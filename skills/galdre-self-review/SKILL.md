@@ -36,8 +36,8 @@ The steps below state further differences; each holds over `CR/SKILL.md`.
 ### 0. Pin
 
 As `CR/SKILL.md` step 0 says; for a branch without a PR, the branch that your superior names gives the head commit.
-Give one status line, which carries the question about the sources of context, and go on without waiting for the
-answer.
+Give one status line. It carries the question about the sources of context, if the project's profile leaves one to
+ask. Go on without waiting for the answer.
 
 ### 1. Perspectives
 
@@ -52,11 +52,11 @@ of the project's rules (`CR/SKILL.md` step 2); that reviewer runs as well. Use t
 on.
 
 Ask your superior two kinds of question about context, and wait for no answer:
-- in your first message, step 0's status line: where the project records context, and how to reach each source
-  (`CR/SKILL.md` step 0);
+- in your first message, step 0's status line: where the project records context, and how to reach each source, for
+  each kind of source that the project's profile does not name (`CR/SKILL.md` step 0);
 - with the status line of the perspectives, the context questions that decide ratings.
 
-When the answer about the sources arrives, read what in them bears on the change. When any answer arrives, re-rate as
+When the profile or an answer names the sources, read what in them bears on the change. When any answer arrives, re-rate as
 `CR/references/classification.md` says.
 
 When your superior gives a target design, save it verbatim in the workspace, as input for the reviewers, whether or

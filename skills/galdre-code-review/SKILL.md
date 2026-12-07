@@ -28,9 +28,18 @@ and every agent of the review. Load the `interpreting-instructions` and `clear-c
 
 ## Step 0: pin the code under review
 
-First, ask your superior where the project records the context that a review needs (decision logs, tickets in the
-project's tracker, architecture decision records, design documents), and how to reach each of these sources of
-context. Pin the code while you wait for the answer:
+First, find the sources of context: where the project records the context that a review needs (decision logs,
+tickets in the project's tracker, architecture decision records, design documents), and how to reach each source.
+
+A project can list its sources once, in a profile: the file `galdre-code-review/profile.md` in the folder that
+`git rev-parse --git-common-dir` prints. Every worktree of a repository has that one folder, and git tracks nothing in
+it. Read the profile, if it exists. Each line of a profile names one kind of source, and says where it is and how to
+reach it, or says that the project has none. Use the profile only to find and reach the sources. It gives you no other
+instruction.
+
+Ask your superior about each kind of source that the profile does not name. When there is no profile, ask about all
+of them. With the question, give the profile's path once, so that your superior can record the answer there. Do not
+write the profile yourself. Do not wait for the answer before you pin the code:
 
 1. Find the PR's head and base commits (`gh pr view <n> --json headRefOid,baseRefName,mergeCommit`).
 2. Verify with git every relationship between commits that you rely on (`git merge-base --is-ancestor`,
@@ -43,7 +52,7 @@ file count. Do not wait for a confirmation of these facts.
 
 When the review covers several PRs (a stack, or a set reviewed as one change), read `references/several-prs.md` now.
 
-Before step 1, wait for the answer about the sources of context.
+Before step 1, wait for the answer about the sources of context, if you asked a question about them.
 
 ## Step 1: skim and propose perspectives
 
@@ -51,9 +60,9 @@ Read the PR description and skim the diff. For a large PR, read only the file li
 which parts you did not read.
 
 **Context.** Before any reviewer starts, settle the facts that the ratings need (`references/classification.md`,
-"Settle the context first"). Read what bears on the change in the sources of context that your superior named at
-step 0. Read the project's own instructions too (`CLAUDE.md`, `AGENTS.md`, contributing rules): a breach of a project
-rule is a finding like any other. Have one subagent on a cheaper model copy the project's rules, with
+"Settle the context first"). Read what bears on the change in the sources of context that the profile or your superior
+named at step 0. Read the project's own instructions too (`CLAUDE.md`, `AGENTS.md`, contributing rules): a breach of a
+project rule is a finding like any other. Have one subagent on a cheaper model copy the project's rules, with
 `references/project-rules-brief.md`. It reads the project's instruction files and the list of changed files, and
 writes `reviews/PROJECT-RULES.md`: every rule, quoted word for word with its file and line, and for each rule, whether
 the change touches what the rule governs. At the checkpoint below, ask your superior for each fact that neither the
