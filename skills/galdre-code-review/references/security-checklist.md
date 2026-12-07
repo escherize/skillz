@@ -29,6 +29,11 @@ For a PR that fixes or touches a security boundary:
 
 - Does the fix close the class, or narrow the input? Try the reported input, then inputs that differ in one property
   (spacing, case, encoding, a nested structure, a second statement).
+- Does the transport change the keys before the check sees them? Vary the key, not only the value, and drive the input
+  through the real request decoder (the HTTP middleware and its JSON or form parser), not a map that you build by
+  hand. List every key shape that reaches the sink as the same property: a namespaced key (`"foo/x"` can decode to
+  `:foo/x`, and a consumer that reads only the name sees `x`), a string key and a keyword key, a key in another case.
+  A check on `:x` is bypassed by every key that the sink reads as `x` and the check does not.
 - Is a predicate borrowed from another sink? It must fit this sink's grammar.
 - Is the guarantee in the fix, or in an ambient setting (a formatter option, a driver default, a framework
   configuration) that another deployment can change?
